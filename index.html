@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aku Rumput 🌱 — Tuan &amp; Nona Rumput</title>
+  <meta name="description" content="Cerita &amp; fakta unik lewat animasi 2D santai dan lucu bareng Tuan &amp; Nona Rumput. Tonton di YouTube, Instagram, dan TikTok!" />
+
+  <!-- Social Share / Open Graph Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aku Rumput 🌱 — Tuan &amp; Nona Rumput" />
+  <meta property="og:description" content="Animasi 2D cerita, fakta unik &amp; psikologi santai lucu. Punya topik penasaran? Tulis di kolom komentar!" />
+  <meta property="og:url" content="https://akurumput.vercel.app/" />
+  <meta property="og:image" content="https://akurumput.vercel.app/assets/og_cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aku Rumput 🌱 — Tuan &amp; Nona Rumput" />
+  <meta name="twitter:description" content="Animasi 2D cerita, fakta unik &amp; psikologi santai lucu bareng Tuan &amp; Nona Rumput." />
+  <meta name="twitter:image" content="https://akurumput.vercel.app/assets/og_cover.png" />
+
+  <link rel="icon" type="image/png" href="assets/avatar_rumput.png" />
+  <link rel="apple-touch-icon" href="assets/avatar_rumput.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #2b1e16;
+      --cream: #fcfdf7;
+      --meadow-top: #e8f8d8;
+      --meadow-mid: #f7fce9;
+      --meadow-bot: #d5f0be;
+      --leaf-main: #5d8b3e;
+      --leaf-bright: #84cc16;
+      --leaf-dark: #3f6212;
+      --sun-yellow: #fef08a;
+      --sun-amber: #f59e0b;
+      --yt-red: #ef4444;
+      --ig-pink: #e1306c;
+      --tt-dark: #111827;
+      --card-bg: #ffffff;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(254, 240, 138, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(163, 230, 53, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(132, 204, 22, 0.28) 0%, transparent 50%),
+        linear-gradient(180deg, var(--meadow-top) 0%, var(--meadow-mid) 52%, var(--meadow-bot) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dotted comic texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: radial-gradient(var(--leaf-main) 1.15px, transparent 1.15px);
+      background-size: 26px 26px;
+      z-index: 0;
+    }
+
+    /* Floating subtle botanical silhouettes */
+    .bg-leaves {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-leaf {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      opacity: 0.16;
+      animation: floatLeaf 10s ease-in-out infinite;
+    }
+
+    .bg-leaf:nth-child(1) { top: 8%; left: 7%; animation-delay: 0s; transform: rotate(-18deg); }
+    .bg-leaf:nth-child(2) { top: 22%; right: 8%; width: 56px; height: 56px; animation-delay: -3s; transform: rotate(24deg); }
+    .bg-leaf:nth-child(3) { bottom: 18%; left: 6%; width: 50px; height: 50px; animation-delay: -6s; transform: rotate(35deg); }
+    .bg-leaf:nth-child(4) { bottom: 12%; right: 7%; width: 40px; height: 40px; animation-delay: -2s; transform: rotate(-30deg); }
+
+    @keyframes floatLeaf {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--sun-yellow);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+
+    .share-btn:hover {
+      background: #fde047;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+
+    .share-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 0 8px 0 var(--ink);
+      overflow: hidden;
+      text-align: center;
+      animation: popIn 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
+    .hero-stage {
+      position: relative;
+      padding: 24px 20px 0;
+      background:
+        radial-gradient(circle at 50% 42%, #fef9c3 0%, #d9f99d 58%, #84cc16 100%);
+      border-bottom: 3px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: -24px;
+      height: 54px;
+      background: #4d7c0f;
+      border-radius: 50% 50% 0 0;
+      border-top: 3px solid var(--ink);
+      z-index: 1;
+    }
+
+    .duo-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 4px;
+      height: 178px;
+    }
+
+    .duo-char {
+      height: 174px;
+      width: auto;
+      object-fit: contain;
+      filter:
+        drop-shadow(0 0 2px #ffffff)
+        drop-shadow(3px 0 0 #ffffff)
+        drop-shadow(-3px 0 0 #ffffff)
+        drop-shadow(0 -3px 0 #ffffff)
+        drop-shadow(0 6px 8px rgba(43, 30, 22, 0.25));
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .duo-char.tuan:hover {
+      transform: translateY(-7px) rotate(-3deg);
+    }
+
+    .duo-char.nona:hover {
+      transform: translateY(-7px) rotate(3deg);
+    }
+
+    .hero-body {
+      padding: 18px 22px 22px;
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-sub {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #ecfccb;
+      border: 2px solid var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--leaf-dark);
+    }
+
+    .hero-bio {
+      margin-top: 12px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: #4a3b31;
+      font-weight: 600;
+    }
+
+    /* Platform Links */
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--card-bg);
+      border: 3px solid var(--ink);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.16s ease;
+      animation: popIn 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+    }
+
+    .link-card:nth-child(1) { animation-delay: 0.06s; }
+    .link-card:nth-child(2) { animation-delay: 0.12s; }
+    .link-card:nth-child(3) { animation-delay: 0.18s; }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--ink);
+      background: #fffef5;
+    }
+
+    .link-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .icon-badge {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .icon-badge.yt {
+      background: linear-gradient(145deg, #ff4d4d 0%, #dc2626 100%);
+    }
+
+    .icon-badge.ig {
+      background: linear-gradient(135deg, #f59e0b 0%, #e1306c 52%, #833ab4 100%);
+    }
+
+    .icon-badge.tt {
+      background: linear-gradient(145deg, #1f2937 0%, #090d16 100%);
+    }
+
+    .link-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-name {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .handle-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      border: 1.8px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .link-desc {
+      margin-top: 4px;
+      font-size: 0.84rem;
+      color: #5c4a3e;
+      font-weight: 600;
+    }
+
+    .link-arrow {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.2px solid var(--ink);
+      background: #f7fee7;
+      display: grid;
+      place-items: center;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(3px);
+      background: var(--sun-yellow);
+    }
+
+    /* Interactive Topic Suggestion Box */
+    .topic-card {
+      background: #fffbeb;
+      border: 3px solid var(--ink);
+      border-radius: 24px;
+      padding: 18px 18px 20px;
+      box-shadow: 0 6px 0 var(--ink);
+      animation: popIn 0.45s cubic-bezier(0.22, 1.25, 0.36, 1) 0.24s both;
+    }
+
+    .topic-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topic-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--sun-yellow);
+      border: 2.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .topic-title {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .topic-sub {
+      font-size: 0.82rem;
+      color: #5c4a3e;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .topic-input {
+      width: 100%;
+      margin-top: 13px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .topic-input::placeholder {
+      color: #9b887b;
+    }
+
+    .topic-input:focus {
+      box-shadow: 0 0 0 4px rgba(132, 204, 22, 0.3);
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .chip-btn {
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+
+    .chip-btn:hover {
+      background: #ecfccb;
+      transform: translateY(-1px);
+    }
+
+    .topic-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .platform-go-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .cta-btn.mini {
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      border-radius: 12px;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .cta-btn.mini.yt { background: #fee2e2; color: #991b1b; }
+    .cta-btn.mini.ig { background: #fce7f3; color: #9d174d; }
+    .cta-btn.mini.tt { background: #e5e7eb; color: #111827; }
+
+    .cta-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.13s ease, box-shadow 0.13s ease;
+    }
+
+    .cta-btn.primary {
+      background: #84cc16;
+      color: var(--ink);
+    }
+
+    .cta-btn.secondary {
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .cta-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #4d5f3e;
+      padding-top: 6px;
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fef08a;
+      border: 2.5px solid #ffffff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-leaf, .hero-card, .link-card, .topic-card {
+        animation: none !important;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .duo-char { height: 150px; }
+      .duo-wrap { height: 154px; }
+      .hero-title { font-size: 1.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating leaves -->
+  <div class="bg-leaves" aria-hidden="true">
+    <svg class="bg-leaf" viewBox="0 0 64 64" fill="none">
+      <path d="M12 52C12 24 30 10 54 10C54 34 40 52 12 52Z" fill="#5D8B3E" stroke="#2B1E16" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M12 52C26 38 36 28 46 18" stroke="#2B1E16" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="bg-leaf" viewBox="0 0 64 64" fill="none">
+      <path d="M12 52C12 24 30 10 54 10C54 34 40 52 12 52Z" fill="#84CC16" stroke="#2B1E16" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M12 52C26 38 36 28 46 18" stroke="#2B1E16" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="bg-leaf" viewBox="0 0 64 64" fill="none">
+      <path d="M12 52C12 24 30 10 54 10C54 34 40 52 12 52Z" fill="#5D8B3E" stroke="#2B1E16" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M12 52C26 38 36 28 46 18" stroke="#2B1E16" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <svg class="bg-leaf" viewBox="0 0 64 64" fill="none">
+      <path d="M12 52C12 24 30 10 54 10C54 34 40 52 12 52Z" fill="#84CC16" stroke="#2B1E16" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M12 52C26 38 36 28 46 18" stroke="#2B1E16" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <main class="page-shell">
+    <!-- Top bar -->
+    <div class="top-bar">
+      <div class="brand-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Official Links</span>
+      </div>
+      <button type="button" class="share-btn" id="sharePageBtn" aria-label="Salin tautan halaman ini">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+        <span>Bagikan</span>
+      </button>
+    </div>
+
+    <!-- Hero Profile Card -->
+    <section class="hero-card" aria-label="Profil Aku Rumput">
+      <div class="hero-stage">
+        <div class="duo-wrap">
+          <img class="duo-char tuan" src="assets/tuan_senang.png" alt="Tuan Rumput menyapa penonton" />
+          <img class="duo-char nona" src="assets/nona_senang.png" alt="Nona Rumput melambai ramah" />
+        </div>
+      </div>
+      <div class="hero-body">
+        <h1 class="hero-title">Aku Rumput <span aria-hidden="true">🌱</span></h1>
+        <div>
+          <span class="hero-sub">Tuan &amp; Nona Rumput • Animasi 2D</span>
+        </div>
+        <p class="hero-bio">
+          Cerita animasi 2D santai, lucu, tapi bikin mikir! Bahas fakta unik, cara kerja otak, dan hal-hal seru sehari-hari.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 Main Social Platform Buttons -->
+    <nav class="links-stack" aria-label="Tautan Media Sosial Aku Rumput">
+      <!-- YouTube -->
+      <a class="link-card" href="https://www.youtube.com/@akurumput" target="_blank" rel="noopener noreferrer">
+        <div class="icon-badge yt" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </div>
+        <div class="link-meta">
+          <div class="link-row">
+            <span class="link-name">YouTube</span>
+            <span class="handle-tag">@akurumput</span>
+          </div>
+          <p class="link-desc">Tonton video cerita &amp; Shorts lengkap</p>
+        </div>
+        <div class="link-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Instagram -->
+      <a class="link-card" href="https://www.instagram.com/_akurumput" target="_blank" rel="noopener noreferrer">
+        <div class="icon-badge ig" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </div>
+        <div class="link-meta">
+          <div class="link-row">
+            <span class="link-name">Instagram</span>
+            <span class="handle-tag">@_akurumput</span>
+          </div>
+          <p class="link-desc">Reels animasi 2D &amp; update terbaru</p>
+        </div>
+        <div class="link-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+
+      <!-- TikTok -->
+      <a class="link-card" href="https://www.tiktok.com/@akurumput04" target="_blank" rel="noopener noreferrer">
+        <div class="icon-badge tt" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          </svg>
+        </div>
+        <div class="link-meta">
+          <div class="link-row">
+            <span class="link-name">TikTok</span>
+            <span class="handle-tag">@akurumput04</span>
+          </div>
+          <p class="link-desc">Fakta unik &amp; cerita lucu singkat</p>
+        </div>
+        <div class="link-arrow" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+    </nav>
+
+    <!-- Audience Topic Suggestion Box -->
+    <section class="topic-card" aria-label="Titip Topik Penasaran">
+      <div class="topic-head">
+        <div class="topic-icon" aria-hidden="true">💡</div>
+        <div>
+          <h2 class="topic-title">Penasaran Soal Sesuatu?</h2>
+          <p class="topic-sub">Tulis ide topikmu biar dibahas Tuan &amp; Nona Rumput!</p>
+        </div>
+      </div>
+
+      <input
+        type="text"
+        id="topicInput"
+        class="topic-input"
+        placeholder="Mis. Kenapa kita sering lupa nama orang?"
+        maxlength="120"
+      />
+
+      <div class="topic-chips" aria-label="Contoh ide topik">
+        <button type="button" class="chip-btn" data-topic="kenapa kita suka menunda pekerjaan">Kenapa suka nunda?</button>
+        <button type="button" class="chip-btn" data-topic="kenapa lagu bisa terngiang terus di kepala">Lagu terngiang</button>
+        <button type="button" class="chip-btn" data-topic="kenapa ide muncul pas lagi mandi">Ide pas mandi</button>
+      </div>
+
+      <div class="topic-actions">
+        <button type="button" class="cta-btn primary" id="copyCommentBtn">
+          <span>📋 Salin Teks Komentar</span>
+        </button>
+        <div class="platform-go-row">
+          <button type="button" class="cta-btn mini yt" data-open-url="https://www.youtube.com/@akurumput" data-open-name="YouTube">
+            <span>▶️ YouTube</span>
+          </button>
+          <button type="button" class="cta-btn mini ig" data-open-url="https://www.instagram.com/_akurumput" data-open-name="Instagram">
+            <span>📸 IG</span>
+          </button>
+          <button type="button" class="cta-btn mini tt" data-open-url="https://www.tiktok.com/@akurumput04" data-open-name="TikTok">
+            <span>🎵 TikTok</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 Aku Rumput 🌱 • Tuan &amp; Nona Rumput
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Tersalin!</div>
+
+  <script>
+    const toastEl = document.getElementById('toast');
+    const topicInput = document.getElementById('topicInput');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      return true;
+    }
+
+    document.getElementById('sharePageBtn').addEventListener('click', async () => {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Aku Rumput 🌱 — Tuan & Nona Rumput',
+            text: 'Tonton animasi 2D cerita & fakta unik bareng Tuan & Nona Rumput!',
+            url,
+          });
+          return;
+        } catch (_) {
+          // fallback to copy
+        }
+      }
+      await copyText(url);
+      showToast('Link Aku Rumput tersalin! 🌱');
+    });
+
+    document.querySelectorAll('.chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        topicInput.value = btn.dataset.topic || '';
+        topicInput.focus();
+      });
+    });
+
+    function buildCommentDraft() {
+      const raw = topicInput.value.trim();
+      if (!raw) {
+        return 'Halo Tuan & Nona Rumput! Aku punya topik yang bikin penasaran, boleh bahas di video berikutnya ya?';
+      }
+      return `Halo Tuan & Nona Rumput! Aku penasaran soal ${raw}, bahas di video berikutnya dong!`;
+    }
+
+    document.getElementById('copyCommentBtn').addEventListener('click', async () => {
+      await copyText(buildCommentDraft());
+      showToast('Teks komentar tersalin! Tinggal tempel 💬');
+    });
+
+    document.querySelectorAll('[data-open-url]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        await copyText(buildCommentDraft());
+        const name = btn.dataset.openName || 'platform';
+        const url = btn.dataset.openUrl;
+        showToast(`Tersalin! Membuka ${name}...`);
+        setTimeout(() => {
+          window.open(url, '_blank', 'noopener,noreferrer');
+        }, 350);
+      });
+    });
+  </script>
+</body>
+</html>
